@@ -35,7 +35,7 @@
   "logo": "https://konyadadaire.com.tr/assets/logo.png",
   "image": "https://konyadadaire.com.tr/assets/og-image.jpg",
   "telephone": "+90 539 521 83 83",
-  "founder": [{"@type": "Person", "name": "Muzaffer Güler"}, {"@type": "Person", "name": "Habib Barut"}],
+  "founder": [{"@type": "Person", "name": "Muzaffer GÜLER"}, {"@type": "Person", "name": "Habip BARUT"}],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Şeker Mahallesi, Uzunyol Sokak No: 13/C",
@@ -110,6 +110,19 @@ section{scroll-margin-top:76px}
 .founder b{display:block;font-size:16px;line-height:1.3}
 .founder small{color:var(--muted);font-size:13px}
 .values{display:grid;gap:14px}
+.photo{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photo figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px;background:#fff}
+.docs{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;margin-top:30px;align-items:start}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;background:#fff}
+.checks b{display:block;font-size:16px;line-height:1.35}
+.checks span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);margin-top:1px;position:relative}
+.tick::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.checks li.sb{align-items:center}
+.checks li.sb div{flex:1}
+.checks li.sb img{width:74px;height:auto;border-radius:6px;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);flex:none}
 .value{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
 .value b{display:block;font-size:16.5px}
 .value span{color:var(--muted);font-size:15px;line-height:1.55}
@@ -146,9 +159,27 @@ footer img{height:38px;width:auto}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(0,0,0,.35)}
 .wa-float svg{width:32px;height:32px}
 
+
+/* Manşette sahibinden belgesi */
+.hero-grid{display:grid;grid-template-columns:1fr;justify-items:center}
+.trust{display:flex;align-items:center;gap:14px;text-decoration:none;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px 12px 12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);text-align:left;max-width:420px}
+.trust img{width:64px;height:auto;border-radius:6px;box-shadow:0 4px 12px -5px rgba(0,0,0,.35)}
+.trust b{display:block;font-size:15.5px;line-height:1.3}
+.trust small{color:var(--muted);font-size:13.5px}
+@media (min-width:901px){
+  .hero{text-align:left;padding:60px 0 72px}
+  .hero-grid{grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;justify-items:stretch}
+  .hero .logo{margin:0 0 26px;width:360px}
+  .hero h1,.hero p{margin-left:0}
+  .btns{justify-content:flex-start}
+  .trust{flex-direction:column;align-items:stretch;gap:0;padding:14px;margin:0;max-width:330px;justify-self:end;transform:rotate(2deg);transition:transform .2s}
+  .trust:hover{transform:rotate(0)}
+  .trust img{width:100%;border-radius:10px;box-shadow:none}
+  .trust-text{padding:14px 6px 4px;text-align:center}
+}
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  .about,.contact{grid-template-columns:1fr;gap:28px}
+  .about,.contact,.docs{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -176,6 +207,7 @@ footer img{height:38px;width:auto}
     <nav aria-label="Ana menü">
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#hizmetler">Hizmetler</a>
+      <a href="#belgeler">Belgelerimiz</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <a class="call" href="tel:+905395218383" aria-label="Telefonla arayın">
@@ -187,7 +219,8 @@ footer img{height:38px;width:auto}
 
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
       <img class="logo" src="/assets/logo.png" alt="Konya’da Daire, Güvenle İlerle" width="800" height="532">
       <h1>Yeni evinize giden yolda <span>güvenle ilerleyin</span></h1>
       <p>Selçuklu’daki ofisimizde satılık ve kiralık konut arayanlara, evini satmak ya da kiraya vermek isteyenlere içtenlikle yol gösteriyoruz.</p>
@@ -202,6 +235,11 @@ footer img{height:38px;width:auto}
         </a>
       </div>
       <p class="note">İlanlarımız sahibinden.com mağazamızda güncel olarak yer alıyor.</p>
+      </div>
+      <a class="trust" href="https://shbd.io/s/GXDWvaPr" target="_blank" rel="noopener" aria-label="sahibinden.com Kurumsal Mağaza belgemiz, ilanlarımızı görün">
+        <img src="/assets/sahibinden-kurumsal.jpg" alt="sahibinden.com Kurumsal Mağaza belgesi" width="900" height="1273">
+        <span class="trust-text"><b>sahibinden.com Kurumsal Mağaza</b><small>Ticari faaliyeti doğrulanmış emlak ofisi</small></span>
+      </a>
     </div>
   </section>
 
@@ -210,14 +248,18 @@ footer img{height:38px;width:auto}
       <div>
         <div class="eyebrow">Hakkımızda</div>
         <h2>Konya’da ev aramak artık daha kolay</h2>
-        <p class="lead">Konya’da Daire, Muzaffer Güler ve Habib Barut’un Selçuklu’da kurduğu bir emlak ofisidir. Beş yıllık sektör tecrübemizle, ev almak, satmak ya da kiralamak gibi hayatın önemli kararlarında yanınızda olmayı; sizi dinleyip doğru seçenekleri birlikte değerlendirmeyi önemsiyoruz.</p>
+        <p class="lead">Konya’da Daire, Muzaffer GÜLER ve Habip BARUT’un Selçuklu’da kurduğu bir emlak ofisidir. Beş yıllık sektör tecrübemizle, ev almak, satmak ya da kiralamak gibi hayatın önemli kararlarında yanınızda olmayı; sizi dinleyip doğru seçenekleri birlikte değerlendirmeyi önemsiyoruz.</p>
         <p class="lead">İlk görüşmeden tapuya kadar her adımı açıkça anlatır, sorularınızı sabırla yanıtlarız. Kapımız da telefonumuz da her zaman açık.</p>
         <div class="founders">
-          <div class="founder"><span class="init" aria-hidden="true">MG</span><div><b>Muzaffer Güler</b><small>Kurucu ortak</small></div></div>
-          <div class="founder"><span class="init" aria-hidden="true">HB</span><div><b>Habib Barut</b><small>Kurucu ortak</small></div></div>
+          <div class="founder"><span class="init" aria-hidden="true">MG</span><div><b>Muzaffer GÜLER</b><small>Kurucu ortak</small></div></div>
+          <div class="founder"><span class="init" aria-hidden="true">HB</span><div><b>Habip BARUT</b><small>Kurucu ortak</small></div></div>
         </div>
       </div>
       <div class="values">
+        <figure class="photo">
+          <img src="/assets/ofis.jpg" alt="Konya’da Daire Gayrimenkul ofisinin dış görünüşü" width="1200" height="900" loading="lazy">
+          <figcaption>Ofisimiz: Şeker Mah. Uzunyol Sok. No: 13/C, Selçuklu</figcaption>
+        </figure>
         <div class="value">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <div><b>Güven</b><span>Doğru bilgi, açık konuşma ve verilen söze sadakat.</span></div>
@@ -264,6 +306,26 @@ footer img{height:38px;width:auto}
       <div class="listing">
         <div><b>Güncel ilanlarımız sahibinden.com’da</b><span>Satılık ve kiralık tüm portföyümüzü mağaza sayfamızda inceleyebilirsiniz.</span></div>
         <a class="btn btn-red" href="https://shbd.io/s/GXDWvaPr" target="_blank" rel="noopener">İlanlarımızı görün</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="belgeler">
+    <div class="wrap">
+      <div class="eyebrow">Belgelerimiz</div>
+      <h2>Yetkili, kayıtlı ve sertifikalı</h2>
+      <p class="lead">Gayrimenkul gibi önemli bir konuda kiminle çalıştığınızı bilmek hakkınız. Belgelerimiz ofisimizde de görebileceğiniz şekilde asılıdır.</p>
+      <div class="docs">
+        <figure class="photo docs-photo">
+          <img src="/assets/belgeler.jpg" alt="Konya’da Daire ofisinde sergilenen yetki belgesi, oda üyelik belgesi ve sertifikalar" width="1200" height="900" loading="lazy">
+        </figure>
+        <ul class="checks">
+          <li><span class="tick" aria-hidden="true"></span><div><b>Taşınmaz Ticareti Yetki Belgesi</b><span>T.C. Konya Valiliği Ticaret İl Müdürlüğü</span></div></li>
+          <li><span class="tick" aria-hidden="true"></span><div><b>Konya Emlakçılar Odası üyesi</b><span>Üye no: 3173</span></div></li>
+          <li><span class="tick" aria-hidden="true"></span><div><b>MYK Mesleki Yeterlilik Belgesi</b><span>Muzaffer GÜLER ve Habip BARUT, Emlak Danışmanı (Seviye 5)</span></div></li>
+          <li><span class="tick" aria-hidden="true"></span><div><b>Emlak Danışmanlığı Eğitim Sertifikası</b><span>İki kurucu ortağımız da 120 saatlik eğitimi tamamladı</span></div></li>
+          <li class="sb"><span class="tick" aria-hidden="true"></span><div><b>sahibinden.com Kurumsal Mağaza</b><span>Aktif ticari faaliyeti doğrulanmış emlak ofisi</span></div></li>
+        </ul>
       </div>
     </div>
   </section>
