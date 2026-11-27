@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://konyadadaire.com.tr/sitemap.xml
