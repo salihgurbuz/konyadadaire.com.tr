@@ -1,0 +1,1 @@
+# konyadadaire.com.tr
