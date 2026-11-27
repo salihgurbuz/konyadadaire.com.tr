@@ -71,6 +71,12 @@ a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
 section{scroll-margin-top:76px}
 
+
+.konya-bar{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;padding:8px 16px;line-height:1.35;text-align:center}
+.konya-bar svg{width:17px;height:17px;flex:none;color:#ffb39f}
+.konya-bar b{font-weight:700}
+.konya-bar .arr{color:#ffb39f;font-weight:700}
+.konya-bar:hover span:not(.arr){text-decoration:underline}
 /* Üst menü */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -202,6 +208,7 @@ footer img{height:38px;width:auto}
 @media (max-width:640px){
   body{font-size:16px}
   .top nav{display:none}
+  .konya-bar .tail{display:none}
   .ig{padding:0;width:42px;height:42px;justify-content:center}
   .ig span{display:none}
   .top .brand img{height:38px}
@@ -221,6 +228,11 @@ footer img{height:38px;width:auto}
 </head>
 <body>
 
+<a class="konya-bar" href="https://goturkiye.com/tr/konya" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
+  <span><b>Konya’yı görün, Konya’yı gezin</b><span class="tail">: şehrin rehberi GoTürkiye’de</span></span><span class="arr" aria-hidden="true">→</span>
+</a>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Konya’da Daire ana sayfa"><img src="/assets/logo.png" alt="Konya’da Daire" width="800" height="532"></a>
@@ -229,6 +241,7 @@ footer img{height:38px;width:auto}
       <a href="#hizmetler">Hizmetler</a>
       <a href="#belgeler">Belgelerimiz</a>
       <a href="#iletisim">İletişim</a>
+      <a href="https://goturkiye.com/tr/konya" target="_blank" rel="noopener">Konya’yı Gez ↗</a>
     </nav>
     <div class="top-actions">
     <a class="ig" href="https://www.instagram.com/konyadadaire/" target="_blank" rel="noopener" aria-label="Instagram hesabımız: @konyadadaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>@konyadadaire</span></a>
